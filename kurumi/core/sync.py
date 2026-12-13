@@ -66,9 +66,15 @@ async def sync_command_tree(
 
     if guild_id is not None:
         guild_obj = discord.Object(id=guild_id)
+        global_cmds = list(tree.get_commands())
         tree.copy_global_to(guild=guild_obj)
         synced = await tree.sync(guild=guild_obj)
-        logger.info("Synced %d slash command(s) to guild %s.", len(synced), guild_id)
+        # Clear any previously registered global commands on Discord so guild commands never duplicate
+        tree.clear_commands(guild=None)
+        await tree.sync()
+        for cmd in global_cmds:
+            tree.add_command(cmd)
+        logger.info("Synced %d slash command(s) to guild %s (global commands cleared).", len(synced), guild_id)
         return synced
 
     synced = await tree.sync()

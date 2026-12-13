@@ -1,0 +1,68 @@
+{
+  "interact": {
+    "hug": {
+      "label": "abraçar",
+      "template": "{actor} deu um abraço apertado em {target}!",
+      "return_label": "retribuir abraço",
+      "api_endpoint": "hug",
+      "counter_label": "abraço(s)"
+    },
+    "pat": {
+      "label": "cafuné",
+      "template": "{actor} fez cafuné em {target}.",
+      "return_label": "retribuir cafuné",
+      "api_endpoint": "pat",
+      "counter_label": "cafuné(s)"
+    },
+    "kiss": {
+      "label": "beijar",
+      "template": "{actor} deu um beijo em {target}!",
+      "return_label": "retribuir beijo",
+      "api_endpoint": "kiss",
+      "counter_label": "beijo(s) entre vocês"
+    },
+    "slap": {
+      "label": "tapa",
+      "template": "{actor} deu um tapa em {target}!",
+      "return_label": "revidar tapa",
+      "api_endpoint": "slap",
+      "counter_label": "tapa(s)"
+    },
+    "poke": {
+      "label": "cutucar",
+      "template": "{actor} cutucou {target}.",
+      "return_label": "cutucar de volta",
+      "api_endpoint": "poke",
+      "counter_label": "cutucada(s)"
+    },
+    "cuddle": {
+      "label": "aconchegar",
+      "template": "{actor} se aconchegou em {target}.",
+      "return_label": "aconchegar de volta",
+      "api_endpoint": "cuddle",
+      "counter_label": "aconchego(s)"
+    },
+    "wave": {
+      "label": "acenar",
+      "template": "{actor} acenou para {target}!",
+      "return_label": "acenar de volta",
+      "api_endpoint": "wave",
+      "counter_label": "aceno(s)"
+    },
+    "highfive": {
+      "label": "toca aqui",
+      "template": "{actor} mandou um toca aqui para {target}!",
+      "return_label": "tocar de volta",
+      "api_endpoint": "highfive",
+      "counter_label": "toca aqui(s)"
+    }
+  },
+  "act": {
+    "dance": { "label": "dançar", "template": "{actor} está dançando!", "api_endpoint": "dance" },
+    "sleep": { "label": "dormir", "template": "{actor} pegou no sono...", "api_endpoint": "sleep" },
+    "cry": { "label": "chorar", "template": "{actor} está chorando...", "api_endpoint": "cry" },
+    "laugh": { "label": "rir", "template": "{actor} está rindo muito!", "api_endpoint": "laugh" },
+    "blush": { "label": "corar", "template": "{actor} ficou sem graça...", "api_endpoint": "blush" },
+    "smug": { "label": "convencido", "template": "{actor} deu um sorriso convencido.", "api_endpoint": "smug" }
+  }
+}

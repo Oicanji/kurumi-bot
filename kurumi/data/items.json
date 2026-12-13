@@ -5,6 +5,7 @@
     "description": "aumenta a capacidade do seu banco em +2.500 moedas.",
     "category": "upgrade",
     "price": 1500,
+    "in_shop": true,
     "usable": true,
     "effect": "expand_bank",
     "effect_value": 2500
@@ -15,9 +16,65 @@
     "description": "abra para ganhar entre 250 e 1.200 moedas aleatórias.",
     "category": "consumable",
     "price": 600,
+    "in_shop": true,
     "usable": true,
     "effect": "coin_box",
     "effect_value": 1200
+  },
+  {
+    "item_id": "picareta_madeira",
+    "name": "picareta de madeira",
+    "description": "ferramenta básica para minerar na mina de pedra (/minerar).",
+    "category": "tool",
+    "price": 300,
+    "in_shop": true,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "vara_simples",
+    "name": "vara de pesca simples",
+    "description": "ferramenta básica para pescar no lago sereno (/pescar).",
+    "category": "tool",
+    "price": 300,
+    "in_shop": true,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "cesta_coleta",
+    "name": "cesta de coleta",
+    "description": "ferramenta básica para coletar no bosque da lua (/coletar).",
+    "category": "tool",
+    "price": 300,
+    "in_shop": true,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "picareta_ferro",
+    "name": "picareta de ferro",
+    "description": "ferramenta forjada para minerar na caverna carmesim.",
+    "category": "tool",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "vara_bambu",
+    "name": "vara de bambu reforçada",
+    "description": "ferramenta forjada para pescar no mar de neblina.",
+    "category": "tool",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
   },
   {
     "item_id": "title_night_owl",
@@ -25,6 +82,7 @@
     "description": "desbloqueia e equipa o título 'coruja noturna' no seu perfil.",
     "category": "cosmetic",
     "price": 1000,
+    "in_shop": true,
     "usable": true,
     "effect": "equip_title",
     "effect_value": "coruja noturna"
@@ -35,6 +93,7 @@
     "description": "desbloqueia e equipa o título 'estrela carmesim' no seu perfil.",
     "category": "cosmetic",
     "price": 2500,
+    "in_shop": true,
     "usable": true,
     "effect": "equip_title",
     "effect_value": "estrela carmesim"
@@ -45,6 +104,106 @@
     "description": "um item colecionável brilhante para guardar no inventário.",
     "category": "collectible",
     "price": 400,
+    "in_shop": true,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "minerio_ferro",
+    "name": "minério de ferro",
+    "description": "material usado em receitas de /craft.",
+    "category": "material",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "minerio_ouro",
+    "name": "minério de ouro",
+    "description": "material valioso usado em receitas de /craft.",
+    "category": "material",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "cristal_bruto",
+    "name": "cristal bruto",
+    "description": "cristal brilhante encontrado em minas.",
+    "category": "material",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "peixe_comum",
+    "name": "peixe comum",
+    "description": "peixe pescado em águas rasas.",
+    "category": "material",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "carpa_dourada",
+    "name": "carpa dourada",
+    "description": "peixe raro de brilho dourado.",
+    "category": "material",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "perola_agua",
+    "name": "pérola d'água",
+    "description": "pérola rara usada em forjas especiais.",
+    "category": "material",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "erva_lunar",
+    "name": "erva lunar",
+    "description": "erva aromática colhida no bosque da lua.",
+    "category": "material",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "flor_sakura",
+    "name": "flor de sakura",
+    "description": "pétala delicada muito apreciada na comunidade.",
+    "category": "material",
+    "price": 0,
+    "in_shop": false,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  },
+  {
+    "item_id": "gema_carmesim",
+    "name": "gema carmesim",
+    "description": "gema raríssima encontrada nas zonas avançadas.",
+    "category": "collectible",
+    "price": 0,
+    "in_shop": false,
     "usable": false,
     "effect": "none",
     "effect_value": null

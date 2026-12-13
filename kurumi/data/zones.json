@@ -1,0 +1,57 @@
+[
+  {
+    "zone_id": "mina_pedra",
+    "activity": "mine",
+    "name": "mina de pedra",
+    "required_tool": "picareta_madeira",
+    "drops": [
+      { "item_id": "minerio_ferro", "weight": 60, "min_qty": 1, "max_qty": 3 },
+      { "item_id": "cristal_bruto", "weight": 25, "min_qty": 1, "max_qty": 2 },
+      { "item_id": "minerio_ouro", "weight": 15, "min_qty": 1, "max_qty": 1 }
+    ]
+  },
+  {
+    "zone_id": "caverna_carmesim",
+    "activity": "mine",
+    "name": "caverna carmesim",
+    "required_tool": "picareta_ferro",
+    "drops": [
+      { "item_id": "minerio_ouro", "weight": 45, "min_qty": 1, "max_qty": 3 },
+      { "item_id": "cristal_bruto", "weight": 40, "min_qty": 1, "max_qty": 3 },
+      { "item_id": "gema_carmesim", "weight": 15, "min_qty": 1, "max_qty": 1 }
+    ]
+  },
+  {
+    "zone_id": "lago_sereno",
+    "activity": "fish",
+    "name": "lago sereno",
+    "required_tool": "vara_simples",
+    "drops": [
+      { "item_id": "peixe_comum", "weight": 60, "min_qty": 1, "max_qty": 3 },
+      { "item_id": "carpa_dourada", "weight": 25, "min_qty": 1, "max_qty": 2 },
+      { "item_id": "perola_agua", "weight": 15, "min_qty": 1, "max_qty": 1 }
+    ]
+  },
+  {
+    "zone_id": "mar_neblina",
+    "activity": "fish",
+    "name": "mar de neblina",
+    "required_tool": "vara_bambu",
+    "drops": [
+      { "item_id": "carpa_dourada", "weight": 50, "min_qty": 1, "max_qty": 3 },
+      { "item_id": "perola_agua", "weight": 35, "min_qty": 1, "max_qty": 2 },
+      { "item_id": "gema_carmesim", "weight": 15, "min_qty": 1, "max_qty": 1 }
+    ]
+  },
+  {
+    "zone_id": "bosque_lua",
+    "activity": "forage",
+    "name": "bosque da lua",
+    "required_tool": "cesta_coleta",
+    "drops": [
+      { "item_id": "erva_lunar", "weight": 60, "min_qty": 1, "max_qty": 3 },
+      { "item_id": "flor_sakura", "weight": 30, "min_qty": 1, "max_qty": 2 },
+      { "item_id": "lucky_clover", "weight": 10, "min_qty": 1, "max_qty": 1 }
+    ]
+  }
+]

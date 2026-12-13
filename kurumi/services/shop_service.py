@@ -47,7 +47,7 @@ class ShopService:
         self._locks = locks
 
     def list_items(self) -> list[ItemDef]:
-        return list(self._catalogs.items.values())
+        return [it for it in self._catalogs.items.values() if it.in_shop]
 
     def get_item(self, item_id: str) -> ItemDef | None:
         return self._catalogs.items.get(item_id.strip().lower())
@@ -57,7 +57,7 @@ class ShopService:
             raise ValidationError("informe uma quantidade entre 1 e 99.")
 
         item = self.get_item(item_id)
-        if item is None:
+        if item is None or not item.in_shop:
             raise ResourceNotFoundError(f"item `{item_id}` não encontrado na loja.")
 
         uid = int(user_id)

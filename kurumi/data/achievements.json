@@ -61,5 +61,68 @@
     "metric": "amount",
     "threshold": 1,
     "reward_coins": 100
+  },
+  {
+    "achievement_id": "social_butterfly",
+    "name": "coração acolhedor",
+    "description": "realize 10 interações sociais com outros membros.",
+    "trigger_event": "social.interaction",
+    "metric": "total_given",
+    "threshold": 10,
+    "reward_coins": 250
+  },
+  {
+    "achievement_id": "charisma_5",
+    "name": "querido da galera",
+    "description": "alcance 5 pontos de carisma (/rep).",
+    "trigger_event": "social.charisma_received",
+    "metric": "total_points",
+    "threshold": 5,
+    "reward_coins": 300
+  },
+  {
+    "achievement_id": "married_life",
+    "name": "laço eterno",
+    "description": "case-se com outro membro usando /casar.",
+    "trigger_event": "social.married",
+    "metric": "count",
+    "threshold": 1,
+    "reward_coins": 400
+  },
+  {
+    "achievement_id": "starboard_star",
+    "name": "estrela do mural",
+    "description": "tenha uma mensagem destacada no starboard.",
+    "trigger_event": "community.starboard_featured",
+    "metric": "stars",
+    "threshold": 1,
+    "reward_coins": 250
+  },
+  {
+    "achievement_id": "first_shift",
+    "name": "primeiro expediente",
+    "description": "complete seu primeiro turno em /trabalhar turno.",
+    "trigger_event": "economy.work_completed",
+    "metric": "shifts_total",
+    "threshold": 1,
+    "reward_coins": 150
+  },
+  {
+    "achievement_id": "master_crafter",
+    "name": "mestre forjador",
+    "description": "forje seu primeiro item usando /craft.",
+    "trigger_event": "economy.crafted",
+    "metric": "qty",
+    "threshold": 1,
+    "reward_coins": 250
+  },
+  {
+    "achievement_id": "lottery_winner",
+    "name": "sortudo da loteria",
+    "description": "vença uma rodada da /loteria do servidor.",
+    "trigger_event": "economy.lottery_won",
+    "metric": "pot",
+    "threshold": 1,
+    "reward_coins": 300
   }
 ]

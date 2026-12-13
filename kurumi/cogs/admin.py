@@ -48,6 +48,9 @@ class Admin(commands.Cog):
         levelup_channel="canal de avisos de level-up",
         welcome_channel="canal de boas-vindas (só usado se welcome estiver ativado)",
         farewell_channel="canal de despedidas (só usado se farewell estiver ativado)",
+        birthday_channel="canal de avisos de aniversário",
+        starboard_channel="canal do mural starboard (⭐)",
+        suggestions_channel="canal padrão de sugestões",
         chat_xp_enabled="ativa/desativa xp por mensagens na kurumi (padrão: true)",
         welcome_enabled="ativa/desativa boas-vindas na kurumi (padrão: false para não duplicar kira)",
         farewell_enabled="ativa/desativa despedidas na kurumi (padrão: false para não duplicar kira)",
@@ -59,6 +62,9 @@ class Admin(commands.Cog):
         levelup_channel: discord.TextChannel | None = None,
         welcome_channel: discord.TextChannel | None = None,
         farewell_channel: discord.TextChannel | None = None,
+        birthday_channel: discord.TextChannel | None = None,
+        starboard_channel: discord.TextChannel | None = None,
+        suggestions_channel: discord.TextChannel | None = None,
         chat_xp_enabled: bool | None = None,
         welcome_enabled: bool | None = None,
         farewell_enabled: bool | None = None,
@@ -71,6 +77,9 @@ class Admin(commands.Cog):
                 levelup_channel,
                 welcome_channel,
                 farewell_channel,
+                birthday_channel,
+                starboard_channel,
+                suggestions_channel,
                 chat_xp_enabled,
                 welcome_enabled,
                 farewell_enabled,
@@ -84,6 +93,9 @@ class Admin(commands.Cog):
                 levelup_channel_id=levelup_channel.id if levelup_channel else None,
                 welcome_channel_id=welcome_channel.id if welcome_channel else None,
                 farewell_channel_id=farewell_channel.id if farewell_channel else None,
+                birthday_channel_id=birthday_channel.id if birthday_channel else None,
+                starboard_channel_id=starboard_channel.id if starboard_channel else None,
+                suggestions_channel_id=suggestions_channel.id if suggestions_channel else None,
                 feature_chat_xp_enabled=chat_xp_enabled,
                 feature_welcome_enabled=welcome_enabled,
                 feature_farewell_enabled=farewell_enabled,
@@ -104,6 +116,9 @@ class Admin(commands.Cog):
             f"level-up · {fmt_ch(settings.levelup_channel_id)}",
             f"boas-vindas · {fmt_ch(settings.welcome_channel_id)} ({fmt_bool(settings.feature_welcome_enabled)})",
             f"despedidas · {fmt_ch(settings.farewell_channel_id)} ({fmt_bool(settings.feature_farewell_enabled)})",
+            f"aniversários · {fmt_ch(settings.birthday_channel_id)}",
+            f"starboard · {fmt_ch(settings.starboard_channel_id)}",
+            f"sugestões · {fmt_ch(settings.suggestions_channel_id)}",
             f"xp por chat · {fmt_bool(settings.feature_chat_xp_enabled)}",
         ]
         await interaction.response.send_message(
@@ -206,12 +221,20 @@ class Admin(commands.Cog):
 
         if scope == "servidor":
             assert interaction.guild is not None
+            global_cmds = list(self.bot.tree.get_commands())
             self.bot.tree.copy_global_to(guild=interaction.guild)
             synced = await self.bot.tree.sync(guild=interaction.guild)
-            label = f"servidor `{interaction.guild.name.lower()}`"
+            self.bot.tree.clear_commands(guild=None)
+            await self.bot.tree.sync()
+            for cmd in global_cmds:
+                self.bot.tree.add_command(cmd)
+            label = f"servidor `{interaction.guild.name.lower()}` (globais limpos)"
         else:
+            if interaction.guild is not None:
+                self.bot.tree.clear_commands(guild=interaction.guild)
+                await self.bot.tree.sync(guild=interaction.guild)
             synced = await self.bot.tree.sync()
-            label = "escopo `global`"
+            label = "escopo `global` (comandos do servidor limpos)"
 
         await interaction.followup.send(
             embed=success_embed(f"`{len(synced)}` comando(s) sincronizado(s) em {label}."),

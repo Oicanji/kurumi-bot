@@ -13,8 +13,11 @@ class ItemDef(BaseModel):
     item_id: str = Field(min_length=1)
     name: str = Field(min_length=1)
     description: str = ""
-    category: Literal["upgrade", "consumable", "cosmetic", "collectible"] = "collectible"
+    category: Literal["upgrade", "consumable", "cosmetic", "collectible", "tool", "material"] = (
+        "collectible"
+    )
     price: int = Field(ge=0)
+    in_shop: bool = True
     usable: bool = False
     effect: Literal["none", "expand_bank", "coin_box", "equip_title"] = "none"
     effect_value: int | str | None = None
@@ -30,39 +33,105 @@ class AchievementDef(BaseModel):
     reward_coins: int = Field(default=0, ge=0)
 
 
+class JobDef(BaseModel):
+    job_id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    description: str = ""
+    base_pay: int = Field(ge=1)
+    xp_per_shift: int = Field(ge=1)
+    min_level: int = Field(default=0, ge=0)
+
+
+class ZoneDropDef(BaseModel):
+    item_id: str = Field(min_length=1)
+    weight: int = Field(ge=1)
+    min_qty: int = Field(default=1, ge=1)
+    max_qty: int = Field(default=1, ge=1)
+
+
+class ZoneDef(BaseModel):
+    zone_id: str = Field(min_length=1)
+    activity: Literal["mine", "fish", "forage"]
+    name: str = Field(min_length=1)
+    required_tool: str = Field(min_length=1)
+    drops: list[ZoneDropDef] = Field(min_length=1)
+
+
+class RecipeDef(BaseModel):
+    recipe_id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    description: str = ""
+    coin_cost: int = Field(default=0, ge=0)
+    ingredients: dict[str, int]
+    output_item_id: str = Field(min_length=1)
+    output_qty: int = Field(default=1, ge=1)
+
+
+class QuestDef(BaseModel):
+    quest_id: str = Field(min_length=1)
+    period_type: Literal["daily", "weekly"]
+    name: str = Field(min_length=1)
+    description: str = ""
+    trigger_event: str = Field(min_length=1)
+    target: int = Field(ge=1)
+    reward_coins: int = Field(default=0, ge=0)
+    reward_xp: int = Field(default=0, ge=0)
+
+
 class CatalogRegistry:
-    """Validated in-memory registry of static Phase 1 items and achievements."""
+    """Validated in-memory registry of static items, achievements, jobs, zones, recipes, and quests."""
 
     def __init__(
         self,
         *,
         items: dict[str, ItemDef],
         achievements: dict[str, AchievementDef],
+        jobs: dict[str, JobDef],
+        zones: dict[str, ZoneDef],
+        recipes: dict[str, RecipeDef],
+        quests: dict[str, QuestDef],
     ) -> None:
         self.items = items
         self.achievements = achievements
+        self.jobs = jobs
+        self.zones = zones
+        self.recipes = recipes
+        self.quests = quests
 
     @classmethod
     def load(cls, data_dir: Path = DEFAULT_DATA_DIR) -> CatalogRegistry:
-        raw_items = json.loads((data_dir / "items.json").read_text(encoding="utf-8"))
-        items: dict[str, ItemDef] = {}
-        for entry in raw_items:
-            item = ItemDef.model_validate(entry)
-            if item.item_id in items:
-                raise ValueError(f"Duplicate item_id in items.json: {item.item_id}")
-            items[item.item_id] = item
-
-        raw_achs = json.loads((data_dir / "achievements.json").read_text(encoding="utf-8"))
-        achievements: dict[str, AchievementDef] = {}
-        for entry in raw_achs:
-            ach = AchievementDef.model_validate(entry)
-            if ach.achievement_id in achievements:
-                raise ValueError(
-                    f"Duplicate achievement_id in achievements.json: {ach.achievement_id}"
-                )
-            achievements[ach.achievement_id] = ach
-
-        return cls(items=items, achievements=achievements)
+        items = _load_map(data_dir / "items.json", ItemDef, "item_id")
+        achievements = _load_map(data_dir / "achievements.json", AchievementDef, "achievement_id")
+        jobs = _load_map(data_dir / "jobs.json", JobDef, "job_id")
+        zones = _load_map(data_dir / "zones.json", ZoneDef, "zone_id")
+        recipes = _load_map(data_dir / "recipes.json", RecipeDef, "recipe_id")
+        quests = _load_map(data_dir / "quests.json", QuestDef, "quest_id")
+        return cls(
+            items=items,
+            achievements=achievements,
+            jobs=jobs,
+            zones=zones,
+            recipes=recipes,
+            quests=quests,
+        )
 
     def achievements_for_event(self, event_type: str) -> list[AchievementDef]:
         return [a for a in self.achievements.values() if a.trigger_event == event_type]
+
+    def zones_for_activity(self, activity: str) -> list[ZoneDef]:
+        return [z for z in self.zones.values() if z.activity == activity]
+
+    def quests_by_period(self, period_type: str) -> list[QuestDef]:
+        return [q for q in self.quests.values() if q.period_type == period_type]
+
+
+def _load_map[T: BaseModel](path: Path, model_cls: type[T], key_attr: str) -> dict[str, T]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    result: dict[str, T] = {}
+    for entry in raw:
+        obj = model_cls.model_validate(entry)
+        key = str(getattr(obj, key_attr))
+        if key in result:
+            raise ValueError(f"Duplicate {key_attr} in {path.name}: {key}")
+        result[key] = obj
+    return result

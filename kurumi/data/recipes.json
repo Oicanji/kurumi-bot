@@ -1,0 +1,38 @@
+[
+  {
+    "recipe_id": "picareta_ferro",
+    "name": "picareta de ferro",
+    "description": "libera a caverna carmesim em /minerar.",
+    "coin_cost": 400,
+    "ingredients": { "minerio_ferro": 5, "cristal_bruto": 2 },
+    "output_item_id": "picareta_ferro",
+    "output_qty": 1
+  },
+  {
+    "recipe_id": "vara_bambu",
+    "name": "vara de bambu reforçada",
+    "description": "libera o mar de neblina em /pescar.",
+    "coin_cost": 400,
+    "ingredients": { "peixe_comum": 5, "perola_agua": 2 },
+    "output_item_id": "vara_bambu",
+    "output_qty": 1
+  },
+  {
+    "recipe_id": "mystery_coin_box",
+    "name": "caixa misteriosa de moedas",
+    "description": "forje uma caixa misteriosa com ervas e minérios.",
+    "coin_cost": 150,
+    "ingredients": { "erva_lunar": 3, "minerio_ouro": 2 },
+    "output_item_id": "mystery_coin_box",
+    "output_qty": 1
+  },
+  {
+    "recipe_id": "bank_expander",
+    "name": "cofre reforçado",
+    "description": "forje um cofre reforçado (+2.500 limite no banco).",
+    "coin_cost": 500,
+    "ingredients": { "minerio_ferro": 6, "minerio_ouro": 3, "cristal_bruto": 2 },
+    "output_item_id": "bank_expander",
+    "output_qty": 1
+  }
+]

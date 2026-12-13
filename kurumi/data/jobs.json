@@ -1,0 +1,34 @@
+[
+  {
+    "job_id": "barista",
+    "name": "barista",
+    "description": "prepara cafés especiais para os membros do servidor.",
+    "base_pay": 220,
+    "xp_per_shift": 25,
+    "min_level": 0
+  },
+  {
+    "job_id": "bibliotecario",
+    "name": "bibliotecário",
+    "description": "organiza pergaminhos antigos e arquivos da comunidade.",
+    "base_pay": 280,
+    "xp_per_shift": 30,
+    "min_level": 2
+  },
+  {
+    "job_id": "ferreiro",
+    "name": "ferreiro",
+    "description": "forja ferramentas resistentes e lâminas brilhantes.",
+    "base_pay": 360,
+    "xp_per_shift": 40,
+    "min_level": 5
+  },
+  {
+    "job_id": "alquimista",
+    "name": "alquimista",
+    "description": "cria elixires raros com ingredientes coletados nas zonas.",
+    "base_pay": 450,
+    "xp_per_shift": 50,
+    "min_level": 8
+  }
+]
