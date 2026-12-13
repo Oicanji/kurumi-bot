@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kurumi-bot"
+version = "0.1.0"
+description = "Kurumi — Discord Community & Entertainment Bot"
+requires-python = ">=3.12"
+dependencies = [
+    "discord.py>=2.4.0",
+    "aiosqlite>=0.20.0",
+    "aiohttp>=3.9.0,<4",
+    "Pillow>=11.0.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+    "pyright>=1.1.380",
+]
+
+[tool.setuptools.packages.find]
+include = ["kurumi*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+ignore = ["E501", "ASYNC240"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+include = ["kurumi", "main.py", "tests"]
+exclude = [".venv", "**/__pycache__"]
