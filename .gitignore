@@ -24,4 +24,7 @@ logs/
 .ruff_cache/
 .mypy_cache/
 .neon
+neon.ts
+package.json
+package-lock.json
 node_modules/
