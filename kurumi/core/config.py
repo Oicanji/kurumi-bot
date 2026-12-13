@@ -13,6 +13,7 @@ class Settings(BaseModel):
     discord_token: str = Field(min_length=1)
     primary_guild_id: int | None = None
     sync_commands_on_startup: str = "true"
+    database_url: str | None = None
     db_path: Path = Path("data/kurumi.db")
     log_level: str = "INFO"
 
@@ -46,10 +47,13 @@ def load_settings(env: dict[str, str] | None = None) -> Settings:
         if parsed > 0:
             primary_guild_id = parsed
 
+    raw_db_url = (source.get("DATABASE_URL") or "").strip() or None
+
     return Settings(
         discord_token=raw_token,
         primary_guild_id=primary_guild_id,
         sync_commands_on_startup=(source.get("SYNC_COMMANDS_ON_STARTUP") or "true").strip(),
+        database_url=raw_db_url,
         db_path=Path((source.get("DB_PATH") or "data/kurumi.db").strip()),
         log_level=(source.get("LOG_LEVEL") or "INFO").strip(),
     )

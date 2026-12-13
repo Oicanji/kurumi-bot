@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
-
-import aiosqlite
+from typing import Any
 
 from kurumi.db.interfaces import (
     DatabaseProtocol,
@@ -22,7 +21,7 @@ class EventOutboxRepository:
         self._db = db
 
     @staticmethod
-    def _row_to_record(row: aiosqlite.Row) -> OutboxEventRecord:
+    def _row_to_record(row: Any) -> OutboxEventRecord:
         return OutboxEventRecord(
             id=int(row["id"]),
             event_id=str(row["event_id"]),
@@ -40,7 +39,7 @@ class EventOutboxRepository:
 
     async def enqueue_in_tx(
         self,
-        conn: aiosqlite.Connection,
+        conn: Any,
         *,
         event_id: str,
         event_type: str,
@@ -107,7 +106,7 @@ class EventOutboxRepository:
 
     async def mark_handler_processed(
         self,
-        conn: aiosqlite.Connection,
+        conn: Any,
         *,
         handler_name: str,
         idempotency_key: str,

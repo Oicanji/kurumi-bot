@@ -8,8 +8,6 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Protocol, runtime_checkable
 
-import aiosqlite
-
 from kurumi.db.interfaces import (
     DatabaseProtocol,
     EventOutboxRepositoryProtocol,
@@ -55,7 +53,7 @@ class EventBusProtocol(Protocol):
 
     async def enqueue_in_tx(
         self,
-        conn: aiosqlite.Connection,
+        conn: Any,
         event: DomainEvent,
         *,
         max_attempts: int = 5,
@@ -102,7 +100,7 @@ class ReliableEventBus:
 
     async def enqueue_in_tx(
         self,
-        conn: aiosqlite.Connection,
+        conn: Any,
         event: DomainEvent,
         *,
         max_attempts: int = 5,

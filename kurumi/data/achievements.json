@@ -1,0 +1,65 @@
+[
+  {
+    "achievement_id": "first_level",
+    "name": "primeiros passos",
+    "description": "alcance o nível 1 no servidor.",
+    "trigger_event": "progression.level_up",
+    "metric": "level",
+    "threshold": 1,
+    "reward_coins": 150
+  },
+  {
+    "achievement_id": "level_5",
+    "name": "presença constante",
+    "description": "alcance o nível 5 no servidor.",
+    "trigger_event": "progression.level_up",
+    "metric": "level",
+    "threshold": 5,
+    "reward_coins": 500
+  },
+  {
+    "achievement_id": "level_10",
+    "name": "veterano da comunidade",
+    "description": "alcance o nível 10 no servidor.",
+    "trigger_event": "progression.level_up",
+    "metric": "level",
+    "threshold": 10,
+    "reward_coins": 1500
+  },
+  {
+    "achievement_id": "first_daily",
+    "name": "rotina diária",
+    "description": "resgate sua primeira recompensa diária.",
+    "trigger_event": "economy.daily_claimed",
+    "metric": "streak",
+    "threshold": 1,
+    "reward_coins": 100
+  },
+  {
+    "achievement_id": "daily_streak_7",
+    "name": "semana perfeita",
+    "description": "mantenha uma sequência de 7 dias no /daily.",
+    "trigger_event": "economy.daily_claimed",
+    "metric": "streak",
+    "threshold": 7,
+    "reward_coins": 750
+  },
+  {
+    "achievement_id": "first_purchase",
+    "name": "cliente vip",
+    "description": "faça sua primeira compra na /loja.",
+    "trigger_event": "economy.item_purchased",
+    "metric": "quantity",
+    "threshold": 1,
+    "reward_coins": 150
+  },
+  {
+    "achievement_id": "generous_soul",
+    "name": "coração generoso",
+    "description": "transfira moedas para outro membro usando /pagar.",
+    "trigger_event": "economy.paid",
+    "metric": "amount",
+    "threshold": 1,
+    "reward_coins": 100
+  }
+]

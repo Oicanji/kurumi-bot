@@ -4,9 +4,7 @@ from collections.abc import AsyncIterator
 from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Protocol, runtime_checkable
-
-import aiosqlite
+from typing import Any, Protocol, runtime_checkable
 
 
 @dataclass(slots=True)
@@ -61,15 +59,16 @@ class DatabaseProtocol(Protocol):
     """Contract for the async SQLite engine and transaction manager."""
 
     db_path: Path
+    dialect: str
 
     @property
-    def conn(self) -> aiosqlite.Connection: ...
+    def conn(self) -> Any: ...
 
     async def connect(self) -> None: ...
 
     async def close(self) -> None: ...
 
-    def transaction(self) -> AbstractAsyncContextManager[aiosqlite.Connection]: ...
+    def transaction(self) -> AbstractAsyncContextManager[Any]: ...
 
     async def create_verified_backup(
         self,
@@ -111,7 +110,7 @@ class EventOutboxRepositoryProtocol(Protocol):
 
     async def enqueue_in_tx(
         self,
-        conn: aiosqlite.Connection,
+        conn: Any,
         *,
         event_id: str,
         event_type: str,
@@ -128,7 +127,7 @@ class EventOutboxRepositoryProtocol(Protocol):
 
     async def mark_handler_processed(
         self,
-        conn: aiosqlite.Connection,
+        conn: Any,
         *,
         handler_name: str,
         idempotency_key: str,

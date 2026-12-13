@@ -14,10 +14,19 @@ from kurumi.core.errors import KurumiError
 from kurumi.core.events import ReliableEventBus
 from kurumi.core.locks import LockManager
 from kurumi.core.sync import sync_command_tree
+from kurumi.data.loader import CatalogRegistry
 from kurumi.db.engine import Database
+from kurumi.db.interfaces import DatabaseProtocol
 from kurumi.db.migrator import Migrator
+from kurumi.db.pg_engine import PostgresDatabase
+from kurumi.db.repositories.economy_repo import EconomyRepository
 from kurumi.db.repositories.event_repo import EventOutboxRepository
 from kurumi.db.repositories.guild_repo import GuildSettingsRepository
+from kurumi.db.repositories.user_repo import UserRepository
+from kurumi.services.achievement_service import AchievementService
+from kurumi.services.economy_service import EconomyService
+from kurumi.services.leveling_service import LevelingService
+from kurumi.services.shop_service import ShopService
 from kurumi.ui.embeds import error_embed
 
 logger = logging.getLogger("kurumi.bot")
@@ -105,12 +114,39 @@ class KurumiBot(commands.Bot):
 
         super().__init__(command_prefix="k!", intents=intents)
         self.settings = settings
-        self.db = Database(settings.db_path)
+        self.db: DatabaseProtocol = (
+            PostgresDatabase(settings.database_url)
+            if settings.database_url
+            else Database(settings.db_path)
+        )
         self.migrator = Migrator(self.db)
+        self.catalogs = CatalogRegistry.load()
         self.guild_repo = GuildSettingsRepository(self.db)
         self.event_repo = EventOutboxRepository(self.db)
+        self.user_repo = UserRepository(self.db)
+        self.economy_repo = EconomyRepository(self.db)
         self.event_bus = ReliableEventBus(self.db, self.event_repo)
         self.locks = LockManager()
+
+        self.leveling_service = LevelingService(
+            self.db, self.user_repo, self.economy_repo, self.event_bus, self.locks
+        )
+        self.economy_service = EconomyService(
+            self.db, self.user_repo, self.economy_repo, self.event_bus, self.locks
+        )
+        self.shop_service = ShopService(
+            self.db,
+            self.user_repo,
+            self.economy_repo,
+            self.catalogs,
+            self.event_bus,
+            self.locks,
+        )
+        self.achievement_service = AchievementService(
+            self.db, self.user_repo, self.economy_repo, self.catalogs, self.event_bus
+        )
+        self.achievement_service.register_handlers()
+
         self.tree.on_error = handle_app_command_error
 
     @tasks.loop(seconds=5.0)

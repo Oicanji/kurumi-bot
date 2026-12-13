@@ -3,8 +3,7 @@ from __future__ import annotations
 import json
 from collections import OrderedDict
 from time import monotonic as _monotonic
-
-import aiosqlite
+from typing import Any
 
 from kurumi.db.interfaces import DatabaseProtocol, GuildSettings
 
@@ -61,7 +60,7 @@ class GuildSettingsRepository:
         return result
 
     @classmethod
-    def _row_to_model(cls, row: aiosqlite.Row) -> GuildSettings:
+    def _row_to_model(cls, row: Any) -> GuildSettings:
         return GuildSettings(
             guild_id=int(row["guild_id"]),
             log_channel_id=row["log_channel_id"],

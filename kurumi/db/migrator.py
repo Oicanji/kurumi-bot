@@ -10,6 +10,7 @@ logger = logging.getLogger("kurumi.db.migrator")
 
 MIGRATION_FILE_RE = re.compile(r"^(\d{4})_([a-z0-9_]+)\.sql$")
 DEFAULT_MIGRATIONS_DIR = Path(__file__).resolve().parent / "migrations"
+DEFAULT_PG_MIGRATIONS_DIR = Path(__file__).resolve().parent / "migrations_pg"
 
 
 class Migrator:
@@ -18,21 +19,37 @@ class Migrator:
     def __init__(
         self,
         db: DatabaseProtocol,
-        migrations_dir: Path = DEFAULT_MIGRATIONS_DIR,
+        migrations_dir: Path | None = None,
     ) -> None:
         self._db = db
-        self._migrations_dir = migrations_dir
+        if migrations_dir is not None:
+            self._migrations_dir = migrations_dir
+        elif getattr(db, "dialect", "sqlite") == "postgres":
+            self._migrations_dir = DEFAULT_PG_MIGRATIONS_DIR
+        else:
+            self._migrations_dir = DEFAULT_MIGRATIONS_DIR
 
     async def _ensure_tracking_table(self) -> None:
-        await self._db.conn.execute(
-            """
-            CREATE TABLE IF NOT EXISTS schema_migrations (
-                version INTEGER PRIMARY KEY,
-                name TEXT NOT NULL,
-                applied_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+        if getattr(self._db, "dialect", "sqlite") == "postgres":
+            await self._db.conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS schema_migrations (
+                    version INTEGER PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    applied_at TEXT NOT NULL DEFAULT to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+                )
+                """
             )
-            """
-        )
+        else:
+            await self._db.conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS schema_migrations (
+                    version INTEGER PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    applied_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+                )
+                """
+            )
 
     async def get_applied_versions(self) -> set[int]:
         await self._ensure_tracking_table()

@@ -1,0 +1,52 @@
+[
+  {
+    "item_id": "bank_expander",
+    "name": "cofre reforçado",
+    "description": "aumenta a capacidade do seu banco em +2.500 moedas.",
+    "category": "upgrade",
+    "price": 1500,
+    "usable": true,
+    "effect": "expand_bank",
+    "effect_value": 2500
+  },
+  {
+    "item_id": "mystery_coin_box",
+    "name": "caixa misteriosa de moedas",
+    "description": "abra para ganhar entre 250 e 1.200 moedas aleatórias.",
+    "category": "consumable",
+    "price": 600,
+    "usable": true,
+    "effect": "coin_box",
+    "effect_value": 1200
+  },
+  {
+    "item_id": "title_night_owl",
+    "name": "título: coruja noturna",
+    "description": "desbloqueia e equipa o título 'coruja noturna' no seu perfil.",
+    "category": "cosmetic",
+    "price": 1000,
+    "usable": true,
+    "effect": "equip_title",
+    "effect_value": "coruja noturna"
+  },
+  {
+    "item_id": "title_crimson_star",
+    "name": "título: estrela carmesim",
+    "description": "desbloqueia e equipa o título 'estrela carmesim' no seu perfil.",
+    "category": "cosmetic",
+    "price": 2500,
+    "usable": true,
+    "effect": "equip_title",
+    "effect_value": "estrela carmesim"
+  },
+  {
+    "item_id": "lucky_clover",
+    "name": "trevo da sorte",
+    "description": "um item colecionável brilhante para guardar no inventário.",
+    "category": "collectible",
+    "price": 400,
+    "usable": false,
+    "effect": "none",
+    "effect_value": null
+  }
+]

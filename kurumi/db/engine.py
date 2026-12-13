@@ -10,6 +10,8 @@ import aiosqlite
 class Database:
     """Async SQLite connection manager with WAL mode, foreign keys, BEGIN IMMEDIATE transactions, and verified backups."""
 
+    dialect = "sqlite"
+
     def __init__(self, db_path: str | Path = "data/kurumi.db") -> None:
         self.db_path = Path(db_path)
         self._conn: aiosqlite.Connection | None = None
